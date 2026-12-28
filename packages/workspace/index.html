@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <script src="/theme-init.js"></script>
+    <link rel="stylesheet" href="/startup.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=ai-group-1">
+    <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Group</title>
+  </head>
+  <body>
+    <div id="startup">
+      <div class="startup-mark" role="status" aria-label="正在打开 AI Group">
+        <img src="/brand/ai-group.png" width="48" height="48" alt="">
+        <span class="startup-ring" aria-hidden="true"></span>
+      </div>
+      <div class="startup-retry" hidden>
+        <span>加载时间较长</span>
+        <button type="button">重新加载</button>
+      </div>
+    </div>
+    <div id="app" inert></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

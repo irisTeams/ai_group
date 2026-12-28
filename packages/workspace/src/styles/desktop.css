@@ -1,0 +1,26 @@
+/* Electron-only chrome. Chat history reveals its scrollbar on hover or scrolling. */
+html.desktop, html.desktop body, html.desktop #app { overflow: hidden; overscroll-behavior: none; }
+html.desktop *, html.desktop *::before, html.desktop *::after { scrollbar-width: none !important; scrollbar-gutter: auto !important; }
+html.desktop ::-webkit-scrollbar { display: none; width: 0; height: 0; }
+html.desktop .session-list { scrollbar-width: thin !important; }
+html.desktop .session-list::-webkit-scrollbar { display: block; width: 5px; height: 5px; }
+html.desktop .app-shell { background: var(--gray-0); }
+html.desktop .workspace-header { height: 48px; padding: 0 0 0 20px; gap: 10px; app-region: drag; user-select: none; }
+html.desktop .workspace-header button, html.desktop .workspace-header a, html.desktop .session-title-editor { app-region: no-drag; }
+html.desktop .workspace-header .workspace-context { padding-right: 4px; }
+html.desktop .breadcrumb-current { color: var(--gray-700); font-size: var(--font-size-ui); }
+html.desktop .sidebar { background: var(--gray-50); border-right-color: var(--gray-100); }
+html.desktop .sidebar-brand { min-height: 48px; height: 48px; padding: 0 17px; font-size: var(--font-size-reading); letter-spacing: -.3px; app-region: drag; user-select: none; }
+html.desktop .sidebar-brand button { app-region: no-drag; }
+html.desktop .brand-mark { width: 23px; height: 23px; }
+html.desktop .brand-caption { display: none; }
+html.desktop .sidebar-primary { padding: 17px 14px 17px; }
+html.desktop .new-session-button { min-height: 39px; box-shadow: 0 1px 2px var(--alpha-00000003); }
+html.desktop .sidebar-footer { padding: 14px 18px; background: var(--gray-50); }
+html.desktop .session-open { padding-block: 10px; }
+html.desktop .session-title { font-size: var(--font-size-ui); }
+html.desktop .chat-area.is-empty { padding-top: 28px; }
+html.desktop .workspace-page > .page-head { padding-top: 38px; }
+html.desktop.window-inactive .sidebar-brand, html.desktop.window-inactive .workspace-header { color: var(--gray-500); }
+@media (prefers-reduced-motion: reduce) { html.desktop .window-controls button { transition: none; } }
+html.desktop .workspace-header:has(.session-title-editor) { min-height: 48px; height: auto; padding-block: 5px; }

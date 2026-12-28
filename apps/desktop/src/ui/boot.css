@@ -1,0 +1,20 @@
+html, body { margin: 0; height: 100%; overflow: hidden; }
+#recovery { max-width: 28em; margin: 0 24px; text-align: center; }
+#title { font-size: 22px; line-height: 1.45; font-weight: 600; margin: 0; }
+#detail { color: #585a60; margin: 12px 0 24px; }
+#retry {
+  display: inline-block;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 8px 24px;
+  min-height: 42px;
+  font: inherit;
+  cursor: pointer;
+  background: #27282b;
+  color: #fff;
+}
+#retry:hover { background: #414348; }
+#retry:focus-visible { outline: 2px solid #6b81c3; outline-offset: 4px; }
+html[data-theme="dark"] #detail { color: #b5b9c3; }
+html[data-theme="dark"] #retry { background: #e4e7ed; color: #1b1c20; }
+html[data-theme="dark"] #retry:hover { background: #fff; }

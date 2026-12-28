@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script src="/theme-init.js"></script>
+    <link rel="stylesheet" href="/startup.css">
+    <link rel="stylesheet" href="boot.css">
+    <title>AI Group</title>
+  </head>
+  <body>
+    <main id="startup">
+      <div class="startup-mark" role="status" aria-label="正在打开 AI Group">
+        <img src="/brand/ai-group.png" width="48" height="48" alt="">
+        <span class="startup-ring" aria-hidden="true"></span>
+      </div>
+      <section id="recovery" aria-labelledby="title" hidden>
+        <h1 id="title">工作区打开失败</h1>
+        <p id="detail" role="alert"></p>
+        <button id="retry" type="button" aria-describedby="detail">重新连接</button>
+      </section>
+    </main>
+    <script src="boot.js"></script>
+  </body>
+</html>

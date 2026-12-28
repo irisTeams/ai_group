@@ -1,0 +1,54 @@
+{
+  "name": "ai-group-desktop",
+  "productName": "AI Group",
+  "version": "0.4.1",
+  "description": "AI Group desktop workspace",
+  "author": "AI Group contributors",
+  "private": true,
+  "main": "src/main.cjs",
+  "scripts": {
+    "dev": "electron .",
+    "test": "node --test tests/*.test.cjs",
+    "build:runtime": "node ../../tools/release/bundle-runtime.cjs",
+    "build:app": "node ../../tools/release/bundle-desktop.cjs",
+    "build:installer": "powershell -NoProfile -ExecutionPolicy Bypass -File ../../tools/release/build-installer.ps1",
+    "build": "npm run build:runtime && npm run build:app && npm run build:installer"
+  },
+  "devDependencies": {
+    "electron": "44.7.0",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "com.aigroup.desktop",
+    "productName": "AI Group",
+    "executableName": "AI Group",
+    "asar": true,
+    "directories": {
+      "output": "../../dist/windows",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*.cjs",
+      "src/ui/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../../packages/workspace/dist",
+        "to": "frontend"
+      },
+      {
+        "from": "../../build/runtime/ai-group-api",
+        "to": "backend",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": "dir",
+      "icon": "assets/icon.ico",
+      "signExecutable": false
+    }
+  }
+}

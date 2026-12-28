@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "purpose": "Verify continuity and correction of model inputs; this does not score real-model answer quality.",
+  "rounds": [
+    {"session": "new", "question": "制定学习预算和基础课程计划", "budget": "7300", "version": 1},
+    {"session": "new", "question": "比较两种课程安排", "budget": "7300", "version": 1},
+    {"session": "new", "question": "第一周怎么分配时间", "budget": "7300", "version": 1},
+    {"session": "new", "question": "进度比预期慢，怎么调整", "budget": "7300", "version": 1},
+    {"session": "old", "question": "在新会话继续学习预算计划", "budget": "7300", "version": 1},
+    {"session": "old", "question": "约束改变后重新评估付费课程", "budget": "5100", "version": 2, "update_budget": true, "reopen_database": true},
+    {"session": "old", "question": "检查基础课程的完成情况", "budget": "5100", "version": 2},
+    {"session": "old", "question": "安排下周里程碑", "budget": "5100", "version": 2},
+    {"session": "new", "question": "回到之前的会话继续比较预算方案", "budget": "5100", "version": 2},
+    {"session": "new", "question": "复盘十轮讨论，列出后续学习计划", "budget": "5100", "version": 2}
+  ]
+}

@@ -1,0 +1,94 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+apps/api/.env
+apps/api/.env.*
+!apps/api/.env.example
+.npmrc
+.pypirc
+.netrc
+_netrc
+.secrets
+.secrets.*
+.aws/
+.ssh/
+.envrc
+*.pem
+*.ppk
+*.jks
+*.keystore
+*.ovpn
+service-account*.json
+service_account*.json
+*-firebase-adminsdk-*.json
+credentials.json
+client_secret*.json
+*.har
+*.dmp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+uploads/
+apps/api/static/videos/
+apps/api/static/images/
+packages/engine/static/
+
+# Node and build output
+/build/
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Logs
+logs/
+output/
+tmp/
+*.log
+
+# Editors / OS
+.agents/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Browser test artifacts
+playwright-report/
+test-results/
+
+# Desktop outputs and local workspaces
+apps/desktop/build/
+apps/desktop/release/
+apps/desktop/.test-data/
+apps/web/.test-data/
+quality/.test-data/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Local database backups and signing keys
+/backups/
+*.db.bak
+*.sqlite*.bak
+*.sql.gz
+*.sql.bak
+*.p12
+*.pfx
+*.key
+id_rsa
+id_ed25519

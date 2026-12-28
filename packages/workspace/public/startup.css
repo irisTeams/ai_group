@@ -1,0 +1,83 @@
+/* Used before Vue is loaded, both in the browser and in the local desktop shell. */
+#app[inert] { visibility: hidden; }
+#startup {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #252629;
+  font: 15px/1.65 "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+}
+#startup [hidden], #startup[hidden] { display: none !important; }
+html[data-text-size="compact"] #startup { font-size: 14px; }
+html[data-text-size="large"] #startup { font-size: 17px; }
+#startup .startup-mark { display: grid; justify-items: center; gap: 20px; }
+#startup .startup-mark img { display: block; width: 48px; height: 48px; border-radius: 11px; }
+#startup .startup-ring {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #e3e4e7;
+  border-top-color: #585a60;
+  border-radius: 50%;
+  animation: startup-spin 900ms linear infinite;
+}
+#startup .startup-retry {
+  position: absolute;
+  inset: min(calc(50% + 64px), calc(100% - 50px)) 12px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #585a60;
+}
+#startup .startup-retry button {
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid #8887;
+  font: inherit;
+  color: #252629;
+  cursor: pointer;
+}
+#startup .startup-retry button:hover { background: #8882; }
+#startup .startup-retry button:focus-visible { outline: 2px solid #6b81c3; outline-offset: 3px; }
+html[data-theme="dark"] #startup { background: #191a1d; color: #eceef3; }
+html[data-theme="dark"] #startup .startup-mark img { box-shadow: 0 0 0 1px #ffffff24; }
+html[data-theme="dark"] #startup .startup-ring { border-color: #393c43; border-top-color: #c2c6d0; }
+html[data-theme="dark"] #startup .startup-retry { color: #b5b9c3; }
+html[data-theme="dark"] #startup .startup-retry button { color: #eceef3; }
+@keyframes startup-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #startup .startup-ring { animation: none; } }
+@media (forced-colors: active) { #startup .startup-ring { border-color: GrayText; border-top-color: CanvasText; } }
+
+/* Electron inserts these buttons only during startup. Keep their hit areas
+   aligned with DesktopWindowControls when the working window takes over. */
+#startup .startup-controls {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: flex-end;
+  height: 46px;
+  app-region: drag;
+  user-select: none;
+}
+#startup .startup-controls button {
+  app-region: no-drag;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+#startup .startup-controls svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1; }
+#startup .startup-controls button:hover { background: #8882; }
+#startup .startup-controls .startup-close:hover { background: #c6453c; color: #fff; }
+#startup .startup-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
