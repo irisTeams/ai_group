@@ -8,7 +8,7 @@
 
 独立分析 · 交叉审阅 · 文档与网页引用 · 个人记忆
 
-[下载 Windows 安装包](https://github.com/irisTeams/ai_group/releases/download/v0.4.1/AI-Group-0.4.1-Windows-x64-Setup.exe) · [版本与校验值](https://github.com/irisTeams/ai_group/releases/latest) · [从源码运行](#从源码运行) · [MIT 许可](LICENSE)
+[下载 Windows 安装包](https://github.com/irisTeams/ai_group/releases/download/v0.4.1/AI-Group-0.4.1-Windows-x64-Setup.exe) · [版本与校验值](https://github.com/irisTeams/ai_group/releases/latest) · [Docker](#docker) · [从源码运行](#从源码运行) · [MIT 许可](LICENSE)
 
 </div>
 
@@ -63,6 +63,20 @@ python packages/engine/recover_workspace.py "D:\Backup\workspace" "D:\Restore\wo
 
 </details>
 
+## Docker
+
+使用支持 Linux 容器的 Docker 和 Compose，在仓库根目录启动独立 Web 版。首次构建需要联网下载依赖，宿主机无需安装 Python、Node.js 或 MySQL。
+
+```sh
+docker compose up -d --build --wait
+```
+
+打开 [127.0.0.1:8765](http://127.0.0.1:8765/)，在 **设置 → 模型配置** 添加模型。仅供本机单人使用。用 Docker Desktop 连接宿主机上的 Ollama 时，接口地址可填 `http://host.docker.internal:11434/v1`。
+
+- 端口占用时，在仓库根目录的 `.env` 中写入 `AI_GROUP_PORT=18765`，再次启动并打开 [127.0.0.1:18765](http://127.0.0.1:18765/)。时区默认 `Asia/Shanghai`，可用 `TZ` 修改。
+- 查看状态用 `docker compose ps`，停止用 `docker compose down`。更新源码后，在原目录重新执行启动命令。
+- 会话、资料、记忆和模型密钥保存在 `workspace` 数据卷的 `/data/workspace`。重建容器会保留数据，`docker compose down -v` 会删除数据卷。请限制对数据卷和备份的访问，Linux 容器中的密钥没有 Windows 账户加密保护。
+
 ## 从源码运行
 
 准备 Python 3.12 和 Node.js 24。在仓库根目录打开 PowerShell。
@@ -99,7 +113,7 @@ python manage.py verify
 | `python manage.py privacy` | 扫描 Git 暂存区的完整快照 |
 | `python manage.py source` | 检查并导出当前 Git 暂存区的源码 |
 
-浏览器测试在 Windows 使用 Edge，其他系统使用 Playwright Chromium。MySQL 并发测试只应在隔离实例中启用。
+浏览器测试在 Windows 使用 Edge，其他系统使用 Playwright Chromium。设置 `RUN_DOCKER_TESTS=1` 后运行 `python manage.py test web`，会额外创建临时 Compose 项目，验证端口、访问校验和重建后的数据恢复。MySQL 并发测试只应在隔离实例中启用。
 
 桌面版和独立 Web 使用 SQLite，无需安装 MySQL。单独开发 MySQL API 时，从 [配置模板](apps/api/.env.example) 创建本机 `apps/api/.env`，按编号核对[迁移脚本](packages/engine/migrations)。初始化脚本含删表语句，只能用于全新空库。部分脚本指定 `USE ai_group`，执行前先核对目标库。分别运行 `python manage.py api` 和 `python manage.py dev`。
 

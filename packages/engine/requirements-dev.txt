@@ -1,2 +1,1 @@
--r requirements.txt
-aiosqlite>=0.20,<1
+-r requirements-web.txt

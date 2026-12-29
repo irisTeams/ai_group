@@ -178,11 +178,11 @@ def _open_browser(url: str, output: TextIO | None = None) -> None:
 
 
 async def serve(frontend: Path, folder: Path, sock: socket.socket, lease: WorkspaceLease, *,
-                browse: bool, output: TextIO | None) -> int:
+                browse: bool, output: TextIO | None, published_port: int | None = None) -> int:
     import uvicorn
     from app.core.browser_app import create_browser_app
 
-    port = sock.getsockname()[1]
+    port = published_port or sock.getsockname()[1]
     instance_id = secrets.token_hex(16)
     application = create_browser_app(frontend, port, instance_id)
     failure = 1

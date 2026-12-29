@@ -1,0 +1,23 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:${AI_GROUP_PORT:-8765}:8765"
+    environment:
+      TZ: "${TZ:-Asia/Shanghai}"
+      AI_GROUP_PORT: "${AI_GROUP_PORT:-8765}"
+    volumes:
+      - workspace:/data
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,nosuid,nodev
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    init: true
+    stop_grace_period: 20s
+    restart: unless-stopped
+
+volumes:
+  workspace:

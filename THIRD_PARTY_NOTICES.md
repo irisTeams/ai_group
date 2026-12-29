@@ -4,7 +4,7 @@
 
 ## 安装文件
 
-桌面版的运行时目录是 `resources/backend`，界面目录是 `resources/frontend`。独立 Web 版的运行时目录是解压后的程序目录，界面目录是 `_internal/frontend`。
+桌面版的运行时目录是 `resources/backend`，界面目录是 `resources/frontend`。独立 Web 版的运行时目录是解压后的程序目录，界面目录是 `_internal/frontend`。Docker 镜像的界面目录是 `/opt/ai-group/packages/workspace/dist`，Python 依赖保留安装包自带的许可文件。
 
 | 组件 | 来源和随包文件 |
 | --- | --- |
